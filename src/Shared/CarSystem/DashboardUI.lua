@@ -162,7 +162,7 @@ function DashboardUI:CreateSpeedGauge()
     speedUnit.Size = UDim2.new(1, 0, 0, 20)
     speedUnit.Position = UDim2.new(0, 0, 0.5, 15)
     speedUnit.BackgroundTransparency = 1
-    speedUnit.Text = "KM/S"
+    speedUnit.Text = "KM/H"
     speedUnit.TextColor3 = COLORS.TextSecondary
     speedUnit.TextSize = 14
     speedUnit.Font = Enum.Font.Gotham

@@ -46,7 +46,7 @@ local DEFAULT_CONFIG = {
         DragCoefficient = 0.32,         -- Hava direnci katsayısı
         RollingResistance = 0.015,      -- Yuvarlanma direnci
         BrakeForce = 3500,              -- Fren kuvveti
-        MaxSpeed = 280,                 -- Maksimum hız (km/s)
+        MaxSpeed = 280,                 -- Maksimum hız (km/h)
         WheelRadius = 0.35,             -- Tekerlek yarıçapı (metre)
         Downforce = 0.5,                -- Yere basma kuvveti çarpanı
     },
@@ -173,7 +173,7 @@ function CarEngine:AutomaticShiftCheck()
     end
 end
 
--- Hız hesaplama (km/s)
+-- Hız hesaplama (km/h)
 function CarEngine:CalculateSpeed()
     if self.CurrentGear == 0 then return 0 end
     
@@ -185,7 +185,7 @@ function CarEngine:CalculateSpeed()
     -- Tekerlek RPM'i hesapla
     local wheelRPM = self.CurrentRPM / (gearRatio * finalDrive)
     
-    -- Hız hesapla (m/s -> km/s)
+    -- Hız hesapla (m/s -> km/h)
     local speedMS = (wheelRPM * 2 * math.pi * wheelRadius) / 60
     local speedKMH = speedMS * 3.6
     
